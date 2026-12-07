@@ -1,0 +1,42 @@
+[
+  {
+    "name": "OpenITI",
+    "url": "https://github.com/OpenITI",
+    "purpose": "EDITION_TEXT_COMPARISON",
+    "licence": "CC-BY-NC-SA-4.0",
+    "acquired": false,
+    "verified": false,
+    "independence_established": false,
+    "redistribution_approved": false
+  },
+  {
+    "name": "Al-Maktaba al-Shamela",
+    "url": "https://shamela.ws/",
+    "purpose": "EDITION_REFERENCE",
+    "licence": "PENDING",
+    "acquired": false,
+    "verified": false,
+    "independence_established": false,
+    "redistribution_approved": false
+  },
+  {
+    "name": "Dorar al-Saniyyah",
+    "url": "https://dorar.net/hadith",
+    "purpose": "SCHOLARLY_GRADING_COMPARISON",
+    "licence": "PENDING",
+    "acquired": false,
+    "verified": false,
+    "independence_established": false,
+    "redistribution_approved": false
+  },
+  {
+    "name": "Sunnah.com",
+    "url": "https://sunnah.com/",
+    "purpose": "REFERENCE_COMPARISON",
+    "licence": "PENDING",
+    "acquired": false,
+    "verified": false,
+    "independence_established": false,
+    "redistribution_approved": false
+  }
+]
