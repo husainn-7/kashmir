@@ -5,23 +5,25 @@
     "revision": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
     "local_path": "data/raw/openiti",
     "format": "OpenITI mARkdown",
-    "acquired_files": 53,
-    "acquired_text_versions": 20,
+    "acquired_files": 55,
+    "acquired_text_versions": 21,
     "collections": [
       "bukhari",
       "muslim",
-      "ibnmajah",
+      "abudawud",
       "tirmidhi",
-      "nasai"
+      "nasai",
+      "ibnmajah"
     ],
-    "pending_collections": [
-      "abudawud"
-    ],
+    "pending_collections": [],
     "purpose": "TEXTUAL_COMPARISON",
     "printed_edition_verified": false,
     "independence_established": false,
     "redistribution_approved": false,
     "verification_status": "UNVERIFIED",
-    "public_enabled": false
+    "public_enabled": false,
+    "git_blob_verified_files": 53,
+    "git_blob_pending_files": 2,
+    "complete_edition_inventory": false
   }
 ]
