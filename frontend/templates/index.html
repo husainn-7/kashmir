@@ -17,14 +17,14 @@
 </section>
 <section class='search-panel'>
 <form id='searchForm'>
-<input id='query' placeholder='Search the Hadith collections...' maxlength='500' required>
+<input aria-label='Search Hadith records' id='query' placeholder='Search the Hadith collections...' maxlength='500' required>
 <div class='search-mode'><label for='searchMode'>Search method</label><select id='searchMode'><option value='keyword'>Keyword Search</option><option value='hybrid'>AI-Assisted Search</option></select></div><div class='filters'>
 <select id='language' aria-label='Language'><option value='eng'>English</option><option value='ara'>Arabic</option><option value='urd'>Urdu</option><option value='ben'>Bengali</option><option value='tur'>Turkish</option><option value='ind'>Indonesian</option><option value='fra'>French - partial coverage</option><option value='rus'>Russian - partial coverage</option><option value='hin'>Hindi (Partial)</option><option value='fas'>Persian (Partial)</option><option value='deu'>German (Partial)</option><option value='ita'>Italian (Partial)</option><option value='spa'>Spanish (Partial)</option><option value='msa'>Malay (Partial)</option><option value='swa'>Swahili (Partial)</option></select>
 <select id='collection' aria-label='Collection'><option value='all'>All collections</option><option value='bukhari'>Sahih al-Bukhari</option><option value='muslim'>Sahih Muslim</option><option value='abudawud'>Sunan Abu Dawud</option><option value='tirmidhi'>Jami at-Tirmidhi</option><option value='nasai'>Sunan an-Nasai</option><option value='ibnmajah'>Sunan Ibn Majah</option></select>
 <button type='submit'>Search</button>
 </div>
 </form>
-<p class='notice'>Research records are not independently verified. Translation coverage varies by collection.</p>
+<p class='notice'>Local research prototype. Religious content is not independently verified. Translation coverage varies by collection.</p>
 </section>
 <h2>The Six Collections</h2>
 <section class='collections'>
@@ -33,7 +33,7 @@
 <section id='results' aria-live='polite'></section>
 </main>
 <dialog id='reminder'><h2>Before you search</h2><p>You are encouraged to send blessings upon Prophet Muhammad (peace and blessings be upon him).</p><p>Recitation is voluntary.</p><button id='continueSearch'>Continue to search</button><button id='cancelSearch'>Cancel</button></dialog>
-<footer><h3>KASHMIR</h3><p>Preserving Knowledge. Serving Humanity. Free Forever.</p><p>Local research prototype | Independent scholarly review pending</p><p>Translation availability varies. AI assists retrieval, not religious interpretation.</p></footer>
+<footer><h3>KASHMIR</h3><p class='footer-promise'>Free Forever. No Advertisements. No Subscriptions.</p><p>Preserving Knowledge. Serving Humanity.</p><p>This system can make mistakes. Kindly seek guidance from qualified Islamic scholars in case of doubt.</p><p>Translation availability varies. AI assists retrieval, not religious interpretation.</p></footer>
 <script src='/static/js/app.js'></script>
 </body>
 </html>

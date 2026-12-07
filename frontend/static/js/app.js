@@ -5,7 +5,8 @@ const reminder=document.getElementById('reminder');
 const results=document.getElementById('results');
 form.addEventListener('submit',e=>{e.preventDefault();reminder.showModal();});
 document.getElementById('cancelSearch').onclick=()=>reminder.close();
-document.getElementById('continueSearch').onclick=()=>{reminder.close();runSearch();};
+let searchInProgress=false;
+document.getElementById('continueSearch').onclick=async()=>{reminder.close();if(searchInProgress)return;searchInProgress=true;const button=form.querySelector('button[type=submit]');button.disabled=true;button.textContent='Searching...';results.setAttribute('aria-busy','true');try{await runSearch();}finally{searchInProgress=false;button.disabled=false;button.textContent='Search';results.setAttribute('aria-busy','false');}};
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.getElementById('collection').value=b.dataset.book;document.getElementById('query').focus();});
 function add(parent,tag,value,cls){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;}
 async function loadEvidence(card,r){
