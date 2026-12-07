@@ -1,0 +1,19 @@
+{
+  "name": "HadeethEnc",
+  "website": "https://hadeethenc.com",
+  "api": "https://hadeethenc.com/api/v1",
+  "language_mapping": {
+    "hin": "hi",
+    "fas": "fa",
+    "deu": "de",
+    "ita": "it",
+    "spa": "es",
+    "msa": "ms",
+    "swa": "sw"
+  },
+  "coverage": "SELECTED_NARRATIONS",
+  "content_acquired": false,
+  "independently_verified": false,
+  "redistribution_approved": false,
+  "public_enabled": false
+}
