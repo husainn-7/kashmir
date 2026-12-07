@@ -18,7 +18,7 @@
 <section class='search-panel'>
 <form id='searchForm'>
 <input id='query' placeholder='Search the Hadith collections...' maxlength='500' required>
-<div class='filters'>
+<div class='search-mode'><label for='searchMode'>Search method</label><select id='searchMode'><option value='keyword'>Keyword Search</option><option value='hybrid'>AI-Assisted Search</option></select></div><div class='filters'>
 <select id='language' aria-label='Language'><option value='eng'>English</option><option value='ara'>Arabic</option><option value='urd'>Urdu</option><option value='ben'>Bengali</option><option value='tur'>Turkish</option><option value='ind'>Indonesian</option><option value='fra'>French - partial coverage</option><option value='rus'>Russian - partial coverage</option></select>
 <select id='collection' aria-label='Collection'><option value='all'>All collections</option><option value='bukhari'>Sahih al-Bukhari</option><option value='muslim'>Sahih Muslim</option><option value='abudawud'>Sunan Abu Dawud</option><option value='tirmidhi'>Jami at-Tirmidhi</option><option value='nasai'>Sunan an-Nasai</option><option value='ibnmajah'>Sunan Ibn Majah</option></select>
 <button type='submit'>Search</button>

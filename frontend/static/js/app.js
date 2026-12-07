@@ -43,12 +43,17 @@ const language=document.getElementById('language').value;
 const collection=document.getElementById('collection').value;
 if(!q)return;
 results.textContent='Searching source records...';
+results.scrollIntoView({behavior:'smooth',block:'start'});
 try{
 const params=new URLSearchParams({q,language,collection,limit:20});
-const response=await fetch('/api/search?'+params.toString());
+const mode=document.getElementById('searchMode').value;
+const endpoint=mode==='hybrid'?'/api/hybrid-search?':'/api/search?';
+if(mode==='hybrid')results.textContent='AI-assisted ranking in progress...';
+const response=await fetch(endpoint+params.toString());
 if(!response.ok)throw new Error('Search failed');
 const data=await response.json();
 results.replaceChildren();
+if(mode==='hybrid'){add(results,'p','AI-assisted ranking of keyword candidates. Not an AI-generated religious answer.','meta');add(results,'p','Retrieval status: '+(data.status||'UNKNOWN'),'meta');if(data.errors&&data.errors.length)add(results,'p','Some semantic comparisons failed. Results may be incomplete.','meta');}
 add(results,'h2',data.results.length+' search results');
 if(!data.results.length)add(results,'p','No matching indexed records. This does not establish that a narration does not exist.');
 for(const r of data.results){
@@ -59,5 +64,5 @@ const text=add(card,'p',r.original_text||'Source text unavailable','hadith-text'
 add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
 loadEvidence(card,r);
 }
-}catch(error){results.textContent='Search unavailable. Please inspect the local server terminal.';}
+}catch(error){console.error(error);results.textContent='Search unavailable: '+error.message;}
 }
