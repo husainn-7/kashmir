@@ -12,5 +12,8 @@
   "dtype": "float32",
   "usage": "LOCAL_RESEARCH_ONLY",
   "verification_status": "UNVERIFIED",
-  "public_enabled": false
+  "public_enabled": false,
+  "model_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "quantization": "Q8_0",
+  "native_context_length": 32768
 }

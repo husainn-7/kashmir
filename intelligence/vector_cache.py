@@ -1,3 +1,4 @@
+from intelligence.model_identity import validate_model
 import sqlite3
 import hashlib
 import json
@@ -16,6 +17,7 @@ def initialize():
         c.commit()
 
 def get_vector(text,record_sha256):
+    validate_model(CONFIG)
     initialize()
     text_sha=hashlib.sha256(text.encode('utf-8')).hexdigest()
     key=hashlib.sha256((record_sha256+text_sha+MODEL_KEY).encode('utf-8')).hexdigest()

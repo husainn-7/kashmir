@@ -1,3 +1,4 @@
+from intelligence.model_identity import validate_model
 import json
 import requests
 import numpy as np
@@ -7,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CONFIG=json.loads((ROOT / 'configs/embedding.json').read_text(encoding='utf-8'))
 
 def embed(texts):
+    validate_model(CONFIG)
     if isinstance(texts,str):
         texts=[texts]
     if not isinstance(texts,list) or not texts:
