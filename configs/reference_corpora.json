@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Open Islamicate Texts Initiative",
+    "repository": "https://github.com/OpenITI/RELEASE",
+    "revision": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+    "local_path": "data/raw/openiti",
+    "format": "OpenITI mARkdown",
+    "acquired_files": 53,
+    "acquired_text_versions": 20,
+    "collections": [
+      "bukhari",
+      "muslim",
+      "ibnmajah",
+      "tirmidhi",
+      "nasai"
+    ],
+    "pending_collections": [
+      "abudawud"
+    ],
+    "purpose": "TEXTUAL_COMPARISON",
+    "printed_edition_verified": false,
+    "independence_established": false,
+    "redistribution_approved": false,
+    "verification_status": "UNVERIFIED",
+    "public_enabled": false
+  }
+]
