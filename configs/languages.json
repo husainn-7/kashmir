@@ -1,0 +1,147 @@
+{
+  "target_languages": [
+    {
+      "code": "ara",
+      "name": "Arabic",
+      "acquired": true,
+      "canonical": true,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "eng",
+      "name": "English",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "urd",
+      "name": "Urdu",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "hin",
+      "name": "Hindi",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "fas",
+      "name": "Persian",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "rus",
+      "name": "Russian",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "fra",
+      "name": "French",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "deu",
+      "name": "German",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "ita",
+      "name": "Italian",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "spa",
+      "name": "Spanish",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "tur",
+      "name": "Turkish",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "ind",
+      "name": "Indonesian",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "msa",
+      "name": "Malay",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "ben",
+      "name": "Bengali",
+      "acquired": true,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    },
+    {
+      "code": "swa",
+      "name": "Swahili",
+      "acquired": false,
+      "canonical": false,
+      "translation_verified": false,
+      "redistribution_approved": false,
+      "public_enabled": false
+    }
+  ],
+  "additional_languages": [
+    {
+      "code": "tam",
+      "name": "Tamil",
+      "acquired": true,
+      "public_enabled": false
+    }
+  ]
+}
