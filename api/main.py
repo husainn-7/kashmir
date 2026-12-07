@@ -21,3 +21,17 @@ def health():
 def search_hadith(q: str=Query(min_length=1,max_length=500),language: str='eng',collection: str='all',limit: int=Query(default=10,ge=1,le=50)):
     results=search(q,language=language,collection=None if collection=='all' else collection,limit=limit)
     return dict(query=q,results=results,verification_status='UNVERIFIED',usage='LOCAL_RESEARCH_ONLY')
+
+
+from retrieval.evidence import get_evidence
+from fastapi import HTTPException
+
+@app.get('/api/evidence/{record_id}')
+def evidence(record_id: int):
+    try:
+        result=get_evidence(record_id)
+    except (KeyError,ValueError,LookupError):
+        raise HTTPException(status_code=404,detail='Record not found')
+    if result is None:
+        raise HTTPException(status_code=404,detail='Record not found')
+    return result

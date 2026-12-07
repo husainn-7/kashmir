@@ -7,6 +7,36 @@ document.getElementById('cancelSearch').onclick=()=>reminder.close();
 document.getElementById('continueSearch').onclick=()=>{reminder.close();runSearch();};
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{document.getElementById('collection').value=b.dataset.book;document.getElementById('query').focus();});
 function add(parent,tag,value,cls){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;}
+async function loadEvidence(card,r){
+const details=add(card,'details','','evidence');
+add(details,'summary','Scholarly grading and source references');
+const content=add(details,'div','','evidence-content');
+details.addEventListener('toggle',async()=>{
+if(!details.open||details.dataset.loaded)return;
+if(details.dataset.loading)return;
+details.dataset.loading='true';
+content.textContent='Loading source evidence...';
+try{
+const response=await fetch('/api/evidence/'+encodeURIComponent(r.id));
+if(!response.ok)throw new Error('Evidence unavailable');
+const e=await response.json();
+content.replaceChildren();
+add(content,'h4','Attributed scholarly grading');
+const grades=e.scholarly_grades||[];
+if(!grades.length)add(content,'p','No grading supplied for this source record.','meta');
+for(const g of grades){add(content,'p',(g.scholar||'Scholar not specified')+' - '+(g.grade||'Grade not specified'),'grade');}
+add(content,'p','Grading attribution has not been independently verified.','meta');
+add(content,'h4','Source provenance');
+add(content,'p','Dataset: '+(e.source_name||'Unavailable'),'meta');
+add(content,'p','Reference: '+JSON.stringify(e.original_reference),'meta');
+add(content,'p','Source file: '+e.relative_path,'meta');
+add(content,'p','Revision: '+e.revision,'meta');
+add(content,'p','Record fingerprint: '+e.record_sha256,'meta');
+add(content,'p','Licence status: '+e.licence_status,'meta');
+details.dataset.loaded='true';
+}catch(error){content.textContent='Source evidence unavailable. Close and reopen to retry.';}finally{delete details.dataset.loading;}
+});
+}
 async function runSearch(){
 const q=document.getElementById('query').value.trim();
 const language=document.getElementById('language').value;
@@ -16,20 +46,18 @@ results.textContent='Searching source records...';
 try{
 const params=new URLSearchParams({q,language,collection,limit:20});
 const response=await fetch('/api/search?'+params.toString());
-if(!response.ok)throw new Error('Search request failed');
+if(!response.ok)throw new Error('Search failed');
 const data=await response.json();
 results.replaceChildren();
-const rows=data.results;
-if(!Array.isArray(rows))throw new Error('Unexpected search response');
-add(results,'h2',rows.length+' search results');
-if(!rows.length)add(results,'p','No matching indexed records. This does not establish that a narration does not exist.');
-for(const r of rows){
+add(results,'h2',data.results.length+' search results');
+if(!data.results.length)add(results,'p','No matching indexed records. This does not establish that a narration does not exist.');
+for(const r of data.results){
 const card=add(results,'article','','result');
-add(card,'h3',(collectionNames[r.collection]||r.collection||'Collection')+' | Record '+(r.hadith_number||r.id||'Unknown'));
-const text=add(card,'p',r.original_text||'Source text unavailable');text.dir='auto';
-add(card,'p','Source: '+(r.relative_path||'Unavailable'),'meta');
-add(card,'p','Revision: '+(r.revision||'Unavailable'),'meta');
-add(card,'p','Verification: UNVERIFIED - LOCAL RESEARCH ONLY','meta');
+add(card,'h3',(collectionNames[r.collection]||r.collection)+' | Hadith '+(r.hadith_number??'Unknown'));
+add(card,'span','Independent review pending','review-label');
+const text=add(card,'p',r.original_text||'Source text unavailable','hadith-text');text.dir='auto';
+add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
+loadEvidence(card,r);
 }
 }catch(error){results.textContent='Search unavailable. Please inspect the local server terminal.';}
 }
