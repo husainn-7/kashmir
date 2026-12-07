@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-embedding:0.6b",
+  "model_id": "ac6da0dfba84",
+  "runtime": "ollama",
+  "endpoint": "http://localhost:11434/api/embed",
+  "dimensions": 1024,
+  "device": "cpu",
+  "batch_size": 4,
+  "context_length": 2048,
+  "truncate": false,
+  "normalise": true,
+  "dtype": "float32",
+  "usage": "LOCAL_RESEARCH_ONLY",
+  "verification_status": "UNVERIFIED",
+  "public_enabled": false
+}
