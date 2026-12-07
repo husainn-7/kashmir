@@ -1,3 +1,4 @@
+const languageNames={ara:'Arabic',eng:'English',urd:'Urdu',hin:'Hindi',fas:'Persian',rus:'Russian',fra:'French',deu:'German',ita:'Italian',spa:'Spanish',tur:'Turkish',ind:'Indonesian',msa:'Malay',ben:'Bengali',swa:'Swahili'};
 const collectionNames={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abu Dawud',tirmidhi:'Jami at-Tirmidhi',nasai:'Sunan an-Nasai',ibnmajah:'Sunan Ibn Majah'};
 const form=document.getElementById('searchForm');
 const reminder=document.getElementById('reminder');
@@ -62,6 +63,8 @@ const card=add(results,'article','','result');
 add(card,'h3',(collectionNames[r.collection]||r.collection)+' | Hadith '+(r.hadith_number??'Unknown'));
 add(card,'span','Independent review pending','review-label');
 const text=add(card,'p',r.original_text||'Source text unavailable','hadith-text');text.dir='auto';
+if(r.language==='ara'){text.lang='ar';text.dir='rtl';}
+const heading=document.createElement('h4');heading.textContent=r.language==='ara'?'Arabic source text':(languageNames[r.language]||r.language)+' translation';text.before(heading);
 add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
 loadEvidence(card,r);
 loadArabicPair(card,r);
@@ -73,7 +76,7 @@ loadEnglishPair(card,r);
 async function loadArabicPair(card,r){
 if(r.language==='ara')return;
 const section=document.createElement('section');section.className='arabic-pair';
-card.insertBefore(section,card.querySelector('.hadith-text'));
+const anchor=card.querySelector('.hadith-text');card.insertBefore(section,anchor.previousElementSibling);
 add(section,'h4','Arabic source text');
 const content=add(section,'p','Loading Arabic counterpart...');
 try{
@@ -108,7 +111,7 @@ const section=add(card,'section','','arabic-pair');
 add(section,'h4','Arabic source text');
 const ar=add(section,'p',r.hadeeth_ar,'arabic-text');ar.dir='rtl';ar.lang='ar';
 renderEnglish(card,r.english_text,r.english_text ? 'HadeethEnc - matching Arabic version' : '');
-add(card,'h4','Selected language translation');
+add(card,'h4',(languageNames[language]||language)+' translation');
 const tr=add(card,'p',r.hadeeth,'hadith-text');tr.dir='auto';
 const details=add(card,'details','','evidence');
 add(details,'summary','Source explanation, grading and attribution');
@@ -148,7 +151,7 @@ async function loadEnglishPair(card,r){
 if(r.language==='eng')return;
 const section=renderEnglish(card,'Loading English translation...','');
 const original=card.querySelector('.hadith-text');
-if(r.language==='ara'){original.after(section);}else{card.insertBefore(section,original);}
+if(r.language==='ara'){original.after(section);}else{card.insertBefore(section,original.previousElementSibling);}
 try{
 const response=await fetch('/api/english-pair/'+encodeURIComponent(r.id));
 if(!response.ok)throw new Error('Unavailable');
