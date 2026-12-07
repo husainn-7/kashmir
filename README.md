@@ -120,3 +120,7 @@ To make Islamic knowledge more accessible while respecting its authenticity, sch
 ## Commitment
 
 **Free Forever. No Advertisements. No Subscriptions.**
+
+## Software Licence
+
+KASHMIR is source-available under the KASHMIR Non-Commercial Software Licence v1.0. Commercial exploitation is restricted. See LICENSE for details. Third-party content and dependencies remain subject to their respective licences.
