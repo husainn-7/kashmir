@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>KASHMIR | Global Islamic Knowledge Hub</title>
+<link rel='stylesheet' href='/static/css/style.css'>
+</head>
+<body>
+
+<main>
+<section class='hero'><img class='hero-logo' src='/static/images/kashmir-logo.svg' alt='KASHMIR emblem'>
+<p class='bismillah' lang='ar' dir='rtl'>&#x0628;&#x0650;&#x0633;&#x0652;&#x0645;&#x0650; &#x0627;&#x0644;&#x0644;&#x0647;&#x0650; &#x0627;&#x0644;&#x0631;&#x064E;&#x0651;&#x062D;&#x0652;&#x0645;&#x064E;&#x0646;&#x0650; &#x0627;&#x0644;&#x0631;&#x064E;&#x0651;&#x062D;&#x0650;&#x064A;&#x0645;&#x0650;</p>
+<h1>KASHMIR</h1>
+<p class='subtitle'>GLOBAL ISLAMIC KNOWLEDGE HUB</p>
+<p class='motto'>Knowledge is an Amanah.</p>
+</section>
+<section class='search-panel'>
+<form id='searchForm'>
+<input id='query' placeholder='Search the Hadith collections...' maxlength='500' required>
+<div class='filters'>
+<select id='language' aria-label='Language'><option value='eng'>English</option><option value='ara'>Arabic</option><option value='urd'>Urdu</option><option value='ben'>Bengali</option><option value='tur'>Turkish</option><option value='ind'>Indonesian</option><option value='fra'>French - partial coverage</option><option value='rus'>Russian - partial coverage</option></select>
+<select id='collection' aria-label='Collection'><option value='all'>All collections</option><option value='bukhari'>Sahih al-Bukhari</option><option value='muslim'>Sahih Muslim</option><option value='abudawud'>Sunan Abu Dawud</option><option value='tirmidhi'>Jami at-Tirmidhi</option><option value='nasai'>Sunan an-Nasai</option><option value='ibnmajah'>Sunan Ibn Majah</option></select>
+<button type='submit'>Search</button>
+</div>
+</form>
+<p class='notice'>Research records are not independently verified. Translation coverage varies by collection.</p>
+</section>
+<h2>The Six Collections</h2>
+<section class='collections'>
+<button data-book='bukhari'>Sahih al-Bukhari</button><button data-book='muslim'>Sahih Muslim</button><button data-book='abudawud'>Sunan Abu Dawud</button><button data-book='tirmidhi'>Jami at-Tirmidhi</button><button data-book='nasai'>Sunan an-Nasai</button><button data-book='ibnmajah'>Sunan Ibn Majah</button>
+</section>
+<section id='results' aria-live='polite'></section>
+</main>
+<dialog id='reminder'><h2>Before you search</h2><p>You are encouraged to send blessings upon Prophet Muhammad (peace and blessings be upon him).</p><p>Recitation is voluntary.</p><button id='continueSearch'>Continue to search</button><button id='cancelSearch'>Cancel</button></dialog>
+<footer>KASHMIR - Preserving Knowledge. Serving Humanity. Free Forever.</footer>
+<script src='/static/js/app.js'></script>
+</body>
+</html>
