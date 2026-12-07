@@ -8,3 +8,4 @@ data/processed/
 data/verified/
 logs/
 data/database/
+dist/
