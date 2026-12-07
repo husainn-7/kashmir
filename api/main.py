@@ -49,3 +49,19 @@ from retrieval.arabic_pairing import find_arabic_pair
 @app.get('/api/arabic-pair/{record_id}')
 def arabic_pair(record_id: int):
     return find_arabic_pair(record_id)
+
+
+from retrieval.hadeethenc_search import search_translations, LANGUAGES
+
+@app.get('/api/translation-search')
+def translation_search(q: str=Query(min_length=1,max_length=500),language: str='msa',limit: int=Query(default=20,ge=1,le=50)):
+    if language not in LANGUAGES:
+        raise HTTPException(status_code=400,detail='Unsupported language')
+    return dict(query=q,results=search_translations(q,language,limit),source='HadeethEnc',coverage='PARTIAL_SELECTED_NARRATIONS',verification_status='UNVERIFIED',usage='LOCAL_RESEARCH_ONLY')
+
+
+from retrieval.english_pairing import find_english_pair
+
+@app.get('/api/english-pair/{record_id}')
+def english_pair(record_id: int):
+    return find_english_pair(record_id)

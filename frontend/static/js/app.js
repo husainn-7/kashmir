@@ -42,6 +42,7 @@ const q=document.getElementById('query').value.trim();
 const language=document.getElementById('language').value;
 const collection=document.getElementById('collection').value;
 if(!q)return;
+if(newLanguages.includes(language)){await runTranslationSearch(q,language);return;}
 results.textContent='Searching source records...';
 results.scrollIntoView({behavior:'smooth',block:'start'});
 try{
@@ -64,6 +65,7 @@ const text=add(card,'p',r.original_text||'Source text unavailable','hadith-text'
 add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
 loadEvidence(card,r);
 loadArabicPair(card,r);
+loadEnglishPair(card,r);
 }
 }catch(error){console.error(error);results.textContent='Search unavailable: '+error.message;}
 }
@@ -83,4 +85,77 @@ content.textContent=data.arabic.original_text;content.dir='rtl';content.lang='ar
 add(section,'p','Source metadata association - independent verification pending.','meta');
 add(section,'p','Arabic source: '+data.arabic.relative_path,'meta');
 }catch(error){content.textContent='Arabic counterpart unavailable.';}
+}
+
+const newLanguages=['hin','fas','deu','ita','spa','msa','swa'];
+async function runTranslationSearch(q,language){
+results.textContent='Searching available translations...';
+results.scrollIntoView({behavior:'smooth'});
+try{
+const params=new URLSearchParams({q,language,limit:20});
+const response=await fetch('/api/translation-search?'+params.toString());
+if(!response.ok)throw new Error('Translation search failed');
+const data=await response.json();
+results.replaceChildren();
+add(results,'h2',data.results.length+' translation results');
+add(results,'p','HadeethEnc - selected narrations, partial coverage. Independent verification pending.','meta');
+if(!data.results.length)add(results,'p','No matching translations in this dataset. This does not mean the narration does not exist.');
+for(const r of data.results){
+const card=add(results,'article','','result');
+add(card,'h3',r.title);
+add(card,'span','HadeethEnc | Partial coverage','review-label');
+const section=add(card,'section','','arabic-pair');
+add(section,'h4','Arabic source text');
+const ar=add(section,'p',r.hadeeth_ar,'arabic-text');ar.dir='rtl';ar.lang='ar';
+renderEnglish(card,r.english_text,r.english_text ? 'HadeethEnc - matching Arabic version' : '');
+add(card,'h4','Selected language translation');
+const tr=add(card,'p',r.hadeeth,'hadith-text');tr.dir='auto';
+const details=add(card,'details','','evidence');
+add(details,'summary','Source explanation, grading and attribution');
+const ex=add(details,'p',r.explanation);ex.dir='auto';
+add(details,'h4','Additional source information');
+let hints;try{hints=JSON.parse(r.hints);}catch(e){hints=r.hints;}
+if(Array.isArray(hints)){for(const hint of hints){add(details,'p',hint).dir='auto';}}else if(hints){add(details,'p',hints).dir='auto';}
+add(details,'p','Source grading: '+r.grade);
+add(details,'p','Attribution: '+r.attribution);
+add(details,'p','Arabic version: '+r.ar_version,'meta');
+add(details,'p','Provider record ID: '+r.id,'meta');
+const link=add(details,'a','Original HadeethEnc record');link.href=r.source_url;link.target='_blank';link.rel='noopener noreferrer';
+add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
+}
+}catch(error){results.textContent='Translation search unavailable: '+error.message;}
+}
+
+function syncLanguageControls(){
+const partial=newLanguages.includes(document.getElementById('language').value);
+const collection=document.getElementById('collection');
+const mode=document.getElementById('searchMode');
+if(partial){collection.value='all';mode.value='keyword';}
+collection.disabled=partial;mode.disabled=partial;
+document.querySelectorAll('[data-book]').forEach(b=>b.disabled=partial);
+}
+document.getElementById('language').addEventListener('change',syncLanguageControls);
+syncLanguageControls();
+
+function renderEnglish(parent,value,source){
+const section=add(parent,'section','','english-pair');
+add(section,'h4','English translation');
+add(section,'p',value||'Compatible English translation unavailable.','hadith-text');
+if(source)add(section,'p',source+' - independent verification pending.','meta');
+return section;
+}
+async function loadEnglishPair(card,r){
+if(r.language==='eng')return;
+const section=renderEnglish(card,'Loading English translation...','');
+const original=card.querySelector('.hadith-text');
+if(r.language==='ara'){original.after(section);}else{card.insertBefore(section,original);}
+try{
+const response=await fetch('/api/english-pair/'+encodeURIComponent(r.id));
+if(!response.ok)throw new Error('Unavailable');
+const data=await response.json();
+section.replaceChildren();
+add(section,'h4','English translation');
+add(section,'p',data.english ? data.english.original_text : 'Compatible English translation unavailable.','hadith-text');
+if(data.english){add(section,'p','Source metadata association - independent verification pending.','meta');add(section,'p','English source: '+data.english.relative_path,'meta');}
+}catch(error){section.querySelector('.hadith-text').textContent='English translation unavailable.';}
 }

@@ -11,9 +11,15 @@
     "msa": "ms",
     "swa": "sw"
   },
-  "coverage": "SELECTED_NARRATIONS",
-  "content_acquired": false,
+  "coverage": "PARTIAL_SELECTED_NARRATIONS",
+  "content_acquired": true,
   "independently_verified": false,
   "redistribution_approved": false,
-  "public_enabled": false
+  "public_enabled": false,
+  "downloaded_archives": 9,
+  "sqlite_integrity_passed": 9,
+  "total_source_records": 14417,
+  "integration_status": "PENDING",
+  "new_language_records": 8507,
+  "reference_records": 5910
 }
