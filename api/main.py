@@ -42,3 +42,10 @@ from retrieval.hybrid_search import hybrid_search
 @app.get('/api/hybrid-search')
 def search_hybrid(q: str=Query(min_length=1,max_length=500),language: str='eng',collection: str='all'):
     return hybrid_search(q,language=language,collection=None if collection=='all' else collection,candidate_limit=5,limit=3)
+
+
+from retrieval.arabic_pairing import find_arabic_pair
+
+@app.get('/api/arabic-pair/{record_id}')
+def arabic_pair(record_id: int):
+    return find_arabic_pair(record_id)

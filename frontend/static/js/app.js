@@ -63,6 +63,24 @@ add(card,'span','Independent review pending','review-label');
 const text=add(card,'p',r.original_text||'Source text unavailable','hadith-text');text.dir='auto';
 add(card,'p','UNVERIFIED - LOCAL RESEARCH ONLY','meta');
 loadEvidence(card,r);
+loadArabicPair(card,r);
 }
 }catch(error){console.error(error);results.textContent='Search unavailable: '+error.message;}
+}
+
+async function loadArabicPair(card,r){
+if(r.language==='ara')return;
+const section=document.createElement('section');section.className='arabic-pair';
+card.insertBefore(section,card.querySelector('.hadith-text'));
+add(section,'h4','Arabic source text');
+const content=add(section,'p','Loading Arabic counterpart...');
+try{
+const response=await fetch('/api/arabic-pair/'+encodeURIComponent(r.id));
+if(!response.ok)throw new Error('Pair unavailable');
+const data=await response.json();
+if(data.status!=='SOURCE_METADATA_MATCH'||!data.arabic){content.textContent='No unambiguous Arabic counterpart available.';return;}
+content.textContent=data.arabic.original_text;content.dir='rtl';content.lang='ar';content.className='arabic-text';
+add(section,'p','Source metadata association - independent verification pending.','meta');
+add(section,'p','Arabic source: '+data.arabic.relative_path,'meta');
+}catch(error){content.textContent='Arabic counterpart unavailable.';}
 }
