@@ -1,0 +1,25 @@
+{
+  "project": "KASHMIR",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "name": "Fawaz Hadith API",
+      "repository": "https://github.com/fawazahmed0/hadith-api",
+      "local_path": "data/raw/fawaz",
+      "licence_status": "SOFTWARE_UNLICENSE_TRANSLATION_RIGHTS_PENDING",
+      "commit": "df57907be35291c91ad6a6691180e22ca9920784",
+      "verification_status": "UNVERIFIED",
+      "independent_authority_established": false
+    },
+    {
+      "name": "AhmedBaset Hadith JSON",
+      "repository": "https://github.com/AhmedBaset/hadith-json",
+      "local_path": "data/raw/ahmedbaset",
+      "licence_status": "REDISTRIBUTION_RIGHTS_PENDING",
+      "commit": "ca32fd72aa16eeeb9a819c80bb65c9e78766532d",
+      "verification_status": "UNVERIFIED",
+      "independent_authority_established": false
+    }
+  ],
+  "release_status": "BLOCKED"
+}

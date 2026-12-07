@@ -1,0 +1,20 @@
+{
+  "project": "KASHMIR",
+  "version": "0.1.0",
+  "access": "FREE",
+  "preserve_original_records": true,
+  "preserve_repetitions": true,
+  "preserve_weak_narrations": true,
+  "preserve_conflicting_grades": true,
+  "allow_ai_generated_hadith": false,
+  "allow_automatic_text_replacement": false,
+  "allow_automatic_authentication": false,
+  "allow_autonomous_fatwas": false,
+  "require_source_citations": true,
+  "require_translation_provenance": true,
+  "require_independent_text_verification": true,
+  "require_scholarly_review": true,
+  "require_redistribution_clearance": true,
+  "durood_reminder": true,
+  "release_status": "BLOCKED"
+}
