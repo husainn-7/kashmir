@@ -65,3 +65,19 @@ from retrieval.english_pairing import find_english_pair
 @app.get('/api/english-pair/{record_id}')
 def english_pair(record_id: int):
     return find_english_pair(record_id)
+
+
+from fastapi.responses import JSONResponse
+from safeguards.release_guard import require_local_access, ReleaseBlockedError
+
+@app.middleware('http')
+async def enforce_local_research(request: Request,call_next):
+    try:
+        require_local_access(request.client.host if request.client else None,request.headers.get('host',''))
+    except ReleaseBlockedError as e:
+        return JSONResponse(status_code=403,content=dict(detail=str(e),public_release='BLOCKED'))
+    response=await call_next(request)
+    response.headers['X-Content-Type-Options']='nosniff'
+    response.headers['X-Frame-Options']='DENY'
+    response.headers['Cache-Control']='no-store'
+    return response
