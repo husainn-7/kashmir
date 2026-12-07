@@ -24,10 +24,15 @@ def search(query,language=None,collection=None,limit=10):
     if collection:
         sql+=' AND collection=?'
         params.append(collection)
-    sql+=' ORDER BY score,record_id LIMIT ?'
+    if language=='ara':
+        sql+=' ORDER BY CASE WHEN record_id IN (SELECT r.id FROM corpus.source_records r JOIN corpus.source_files f ON r.file_id=f.id WHERE f.language=\'ara\' AND f.variant=\'primary\') THEN 0 ELSE 1 END,score,record_id LIMIT ?'
+    else:
+        sql+=' ORDER BY score,record_id LIMIT ?'
     params.append(limit)
     with sqlite3.connect(INDEX.as_uri()+'?mode=ro',uri=True) as idx, sqlite3.connect(SOURCE.as_uri()+'?mode=ro',uri=True) as src:
         src.row_factory=sqlite3.Row
+        if language=='ara':
+            idx.execute('ATTACH DATABASE ? AS corpus',(SOURCE.as_uri()+'?mode=ro',))
         hits=idx.execute(sql,params).fetchall()
         results=[]
         for rid,score in hits:

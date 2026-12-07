@@ -7,7 +7,8 @@
       "canonical": true,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "eng",
@@ -16,7 +17,8 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "urd",
@@ -25,25 +27,34 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "hin",
       "name": "Hindi",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "fas",
       "name": "Persian",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "rus",
@@ -52,7 +63,8 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "fra",
@@ -61,34 +73,47 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "deu",
       "name": "German",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "ita",
       "name": "Italian",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "spa",
       "name": "Spanish",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "tur",
@@ -97,7 +122,8 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "ind",
@@ -106,16 +132,21 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "msa",
       "name": "Malay",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "ben",
@@ -124,16 +155,21 @@
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "complete_coverage_verified": false
     },
     {
       "code": "swa",
       "name": "Swahili",
-      "acquired": false,
+      "acquired": true,
       "canonical": false,
       "translation_verified": false,
       "redistribution_approved": false,
-      "public_enabled": false
+      "public_enabled": false,
+      "source": "HadeethEnc",
+      "coverage": "PARTIAL_SELECTED_NARRATIONS",
+      "collection_mapping_verified": false,
+      "complete_coverage_verified": false
     }
   ],
   "additional_languages": [
@@ -143,5 +179,7 @@
       "acquired": true,
       "public_enabled": false
     }
-  ]
+  ],
+  "default_companion_language": "eng",
+  "original_source_language": "ara"
 }
