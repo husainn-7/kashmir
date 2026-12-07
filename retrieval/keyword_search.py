@@ -15,6 +15,11 @@ def search(query,language=None,collection=None,limit=10):
     if not 1<=limit<=50:
         raise ValueError('Limit must be between 1 and 50')
     terms=query.split()
+    if language=='eng':
+        stopwords={'a','an','the','to','of','in','on','at','for','with','during','towards','toward','about','is','are','was','were','and','or'}
+        filtered=[t for t in terms if t.lower() not in stopwords]
+        if filtered:
+            terms=filtered
     q=' OR '.join(chr(34)+t.replace(chr(34),chr(34)*2)+chr(34) for t in terms)
     sql='SELECT record_id,bm25(research_fts) AS score FROM research_fts WHERE research_fts MATCH ?'
     params=[q]
@@ -33,7 +38,16 @@ def search(query,language=None,collection=None,limit=10):
         src.row_factory=sqlite3.Row
         if language=='ara':
             idx.execute('ATTACH DATABASE ? AS corpus',(SOURCE.as_uri()+'?mode=ro',))
-        hits=idx.execute(sql,params).fetchall()
+        hits=[]
+        if language=='eng' and len(terms)>1:
+            strict_query=' AND '.join(chr(34)+t.replace(chr(34),chr(34)*2)+chr(34) for t in terms)
+            strict_params=[strict_query]+params[1:]
+            hits=idx.execute(sql,strict_params).fetchall()
+        if len(hits)<limit:
+            seen={rid for rid,score in hits}
+            fallback=idx.execute(sql,params).fetchall()
+            hits.extend((rid,score) for rid,score in fallback if rid not in seen)
+        hits=hits[:limit]
         results=[]
         for rid,score in hits:
             row=src.execute('SELECT r.id,r.original_text,r.hadith_number,r.arabic_number,r.original_reference,r.record_sha256,r.source_index,f.collection,f.language,f.relative_path,f.sha256 AS file_sha256,s.revision FROM source_records r JOIN source_files f ON f.id=r.file_id JOIN sources s ON s.id=f.source_id WHERE r.id=? AND r.text_status=?',(rid,'STRUCTURALLY_USABLE_UNVERIFIED')).fetchone()

@@ -1,3 +1,7 @@
+from intelligence.model_identity import validate_model
+from intelligence.embedding_engine import CONFIG
+from intelligence.model_identity import validate_model
+from intelligence.embedding_engine import CONFIG
 import hashlib
 import numpy as np
 from retrieval.keyword_search import search
@@ -15,6 +19,8 @@ def hybrid_search(query,language='eng',collection=None,candidate_limit=5,limit=3
     candidates=search(query,language,collection,candidate_limit)
     if not candidates:
         return dict(results=[],errors=[],status='NO_KEYWORD_CANDIDATES',usage='LOCAL_RESEARCH_ONLY')
+    validate_model(CONFIG)
+    validate_model(CONFIG)
     query_hash=hashlib.sha256(query.encode('utf-8')).hexdigest()
     q,query_hit=get_vector(query,query_hash)
     semantic=[]

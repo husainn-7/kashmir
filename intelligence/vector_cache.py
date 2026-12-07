@@ -17,7 +17,6 @@ def initialize():
         c.commit()
 
 def get_vector(text,record_sha256):
-    validate_model(CONFIG)
     initialize()
     text_sha=hashlib.sha256(text.encode('utf-8')).hexdigest()
     key=hashlib.sha256((record_sha256+text_sha+MODEL_KEY).encode('utf-8')).hexdigest()
@@ -28,6 +27,7 @@ def get_vector(text,record_sha256):
             if row[0]!=CONFIG['dimensions'] or v.shape!=(CONFIG['dimensions'],) or not np.isfinite(v).all() or not np.isclose(np.linalg.norm(v),1.0,atol=0.0001):
                 raise RuntimeError('Invalid cached vector')
             return v,True
+        validate_model(CONFIG)
         v=embed(text)[0].astype('float32')
         c.execute('INSERT OR IGNORE INTO vectors(cache_key,record_sha256,text_sha256,model_key,dimensions,vector) VALUES(?,?,?,?,?,?)',(key,record_sha256,text_sha,MODEL_KEY,len(v),v.tobytes()))
         c.commit()
